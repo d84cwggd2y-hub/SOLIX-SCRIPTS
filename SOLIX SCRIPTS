@@ -1,0 +1,98 @@
+--// SERVICES
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "SolixControlGUI"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- PANEL
+local panel = Instance.new("Frame")
+panel.Name = "MainPanel"
+panel.Size = UDim2.new(0, 200, 0, 80)
+panel.Position = UDim2.new(0, 20, 0, 20)
+panel.BackgroundColor3 = Color3.fromRGB(5, 20, 25) -- darker teal background
+panel.BackgroundTransparency = 0.05
+panel.BorderSizePixel = 0
+panel.Parent = gui
+
+-- PANEL NEON OUTLINE
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 255, 200) -- teal neon
+stroke.Thickness = 2
+stroke.Transparency = 0.25
+stroke.Parent = panel
+
+-- PANEL ROUNDED CORNERS
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = panel
+
+-- DRAG HANDLE
+local dragHandle = Instance.new("Frame")
+dragHandle.Name = "DragHandle"
+dragHandle.Size = UDim2.new(1, 40, 1, 40)
+dragHandle.Position = UDim2.new(0, -20, 0, -20)
+dragHandle.BackgroundTransparency = 1
+dragHandle.Active = true
+dragHandle.Parent = panel
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.Size = UDim2.new(1, -20, 0, 25)
+title.Position = UDim2.new(0, 10, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "SOLIX PLOT CONTROL" -- NEW TITLE
+title.TextColor3 = Color3.fromRGB(0, 255, 210) -- teal neon
+title.TextSize = 14
+title.Font = Enum.Font.GothamBold
+title.TextStrokeTransparency = 0.8
+title.TextStrokeColor3 = Color3.fromRGB(0, 200, 160)
+title.Parent = panel
+
+-- DIVIDER
+local divider = Instance.new("Frame")
+divider.Name = "Divider"
+divider.Size = UDim2.new(1, -20, 0, 1)
+divider.Position = UDim2.new(0, 10, 0, 30)
+divider.BackgroundColor3 = Color3.fromRGB(0, 255, 200)
+divider.BackgroundTransparency = 0.6
+divider.BorderSizePixel = 0
+divider.Parent = panel
+
+-- BUTTON (Allow Friends)
+local friendsButton = Instance.new("TextButton")
+friendsButton.Name = "FriendsButton"
+friendsButton.Size = UDim2.new(1, -20, 0, 32)
+friendsButton.Position = UDim2.new(0, 10, 0, 40)
+friendsButton.BackgroundColor3 = Color3.fromRGB(10, 35, 40) -- dark teal button
+friendsButton.BorderSizePixel = 0
+friendsButton.Text = "🔒 ALLOW FRIENDS OFF"
+friendsButton.TextColor3 = Color3.fromRGB(0, 255, 200)
+friendsButton.TextSize = 12
+friendsButton.Font = Enum.Font.GothamBold
+friendsButton.AutoButtonColor = false
+friendsButton.TextStrokeTransparency = 0.85
+friendsButton.TextStrokeColor3 = Color3.fromRGB(0, 200, 160)
+friendsButton.Parent = panel
+
+-- BUTTON CORNERS
+local friendsButtonCorner = Instance.new("UICorner")
+friendsButtonCorner.CornerRadius = UDim.new(0, 8)
+friendsButtonCorner.Parent = friendsButton
+
+-- BUTTON OUTLINE
+local friendsButtonStroke = Instance.new("UIStroke")
+friendsButtonStroke.Color = Color3.fromRGB(0, 255, 200)
+friendsButtonStroke.Thickness = 1.5
+friendsButtonStroke.Transparency = 0.25
+friendsButtonStroke.Parent = friendsButton
